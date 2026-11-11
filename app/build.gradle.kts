@@ -15,6 +15,16 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+
+    // Mantém o bytecode Java e Kotlin no mesmo nível, mesmo usando JDK 21 no Android Studio.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
 
 dependencies {

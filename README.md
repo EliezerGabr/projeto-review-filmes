@@ -4,7 +4,9 @@ Um diário pessoal para registrar os filmes que você assistiu, a data, sua nota
 
 ## Integrantes
 
-- Preencher com os nomes da dupla antes da entrega.
+- Eliézer Gabriel
+- Stéfani Mello
+- João Henrique
 
 ## Proposta
 
@@ -30,7 +32,3 @@ Os dados são armazenados localmente no dispositivo. Desinstalar o aplicativo ap
 ## Telas
 
 As telas desta versão são login, diário principal e cadastro de filme. A pasta `prints/` fica reservada para capturas feitas no emulador ou aparelho durante a apresentação.
-
-## GitHub
-
-Publique o repositório da dupla no GitHub e compartilhe com `jaqsondalbosco` se ele estiver privado. Cada integrante deve fazer seus próprios commits e trabalhar em uma branch para registrar a colaboração real.
