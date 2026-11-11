@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.CineArquivo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#C43D2F</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">#17191D</item>
+        <item name="android:navigationBarColor">#17191D</item>
+    </style>
+</resources>

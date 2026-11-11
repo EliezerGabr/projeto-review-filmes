@@ -1,0 +1,14 @@
+package com.example.cinearquivo
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "filmes")
+data class Movie(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val title: String,
+    val watchedOn: String,
+    val platform: String,
+    val rating: Int,
+    val note: String
+)
