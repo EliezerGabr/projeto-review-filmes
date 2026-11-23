@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites_description">Seus filmes com 4 estrelas ou mais.</string>
+    <string name="favorites_empty_count">Nenhum filme com 4 estrelas ou mais.</string>
+    <string name="favorites_section_title">MELHORES AVALIADOS (4–5 ESTRELAS)</string>
+    <string name="favorites_empty_message">Nenhum filme favorito ainda.\nAvalie um filme assistido com 4 estrelas ou mais para ele aparecer aqui.</string>
+    <string name="hated_description">Aqueles que não valeram o ingresso (até 2 estrelas).</string>
+    <string name="hated_empty_count">Nenhum filme com até 2 estrelas.</string>
+    <string name="hated_section_title">PIORES AVALIADOS (ATÉ 2 ESTRELAS)</string>
+    <string name="hated_empty_message">Nenhum filme odiado por aqui.\nFilmes assistidos com até 2 estrelas aparecem nesta lista.</string>
+</resources>

@@ -1,73 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/movieScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/paper"
-    android:padding="22dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CINE ARQUIVO  /  ODIADOS"
-        android:textColor="@color/accent"
-        android:textStyle="bold"
-        android:letterSpacing="0.09"
-        android:textSize="12sp" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Filmes Odiados."
-        android:textColor="@color/ink"
-        android:textSize="31sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/hatedCountText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:text="Aqueles que não valeram o ingresso (nota até 4)."
-        android:textColor="@color/muted"
-        android:textSize="14sp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="10dp"
-        android:text="PIORES AVALIADOS (★ 0–4)"
-        android:textColor="@color/ink"
-        android:textStyle="bold"
-        android:textSize="12sp"
-        android:letterSpacing="0.08" />
-
-    <TextView
-        android:id="@+id/hatedEmptyText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="18dp"
-        android:background="#EAE5DC"
-        android:text="Nenhum filme odiado por aqui.\nFilmes com nota 4 ou menor aparecem nesta lista."
-        android:textColor="@color/muted"
-        android:textSize="14sp" />
-
-    <ListView
-        android:id="@+id/hatedMovieList"
+    android:orientation="vertical">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="#DDD6CB"
-        android:dividerHeight="1dp"
-        android:visibility="gone" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/backFromHatedButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:orientation="vertical"
+        android:background="@color/paper"
+        android:padding="22dp"
+        android:layout_weight="1">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CINE ARQUIVO  /  ODIADOS"
+            android:textColor="@color/accent"
+            android:textStyle="bold"
+            android:letterSpacing="0.09"
+            android:textSize="12sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Filmes Odiados."
+            android:textColor="@color/ink"
+            android:textSize="31sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/hatedCountText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="@string/hated_description"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/hated_section_title"
+            android:textColor="@color/ink"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:letterSpacing="0.08" />
+        <TextView
+            android:id="@+id/hatedEmptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="18dp"
+            android:background="#EAE5DC"
+            android:text="@string/hated_empty_message"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+        <ListView
+            android:id="@+id/hatedMovieList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="#DDD6CB"
+            android:dividerHeight="1dp"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backFromHatedButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="←  Voltar ao diário" />
+    </LinearLayout>
+    <View
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="12dp"
-        android:text="←  Voltar ao diário" />
+        android:layout_height="1dp"
+        android:background="@color/diary_outline" />
+    <include
+        layout="@layout/view_movie_navigation" />
 </LinearLayout>

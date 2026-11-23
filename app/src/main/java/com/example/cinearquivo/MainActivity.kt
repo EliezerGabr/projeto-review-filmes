@@ -9,8 +9,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
@@ -31,16 +29,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_CineArquivo_Diary)
         super.onCreate(savedInstanceState)
-        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
+        setupMovieNavigation(this, R.id.navigationDiary)
 
         val movieList = findViewById<ListView>(R.id.movieList)
-        val padding = resources.getDimensionPixelSize(R.dimen.diary_screen_padding)
-        ViewCompat.setOnApplyWindowInsetsListener(movieList) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(padding + bars.left, padding + bars.top, padding + bars.right, padding + bars.bottom)
-            insets
-        }
 
         // O cabeçalho rola junto com a lista, inclusive em telas pequenas.
         val header = layoutInflater.inflate(R.layout.view_main_header, movieList, false)
@@ -64,12 +56,6 @@ class MainActivity : AppCompatActivity() {
         }
         header.findViewById<MaterialButton>(R.id.addMovieButton).setOnClickListener {
             startActivity(Intent(this, AddMovieActivity::class.java))
-        }
-        header.findViewById<MaterialButton>(R.id.favoritesButton).setOnClickListener {
-            startActivity(Intent(this, FavoriteMoviesActivity::class.java))
-        }
-        header.findViewById<MaterialButton>(R.id.hatedButton).setOnClickListener {
-            startActivity(Intent(this, HatedMoviesActivity::class.java))
         }
         filterGroup.check(savedInstanceState?.getInt("selected_filter") ?: R.id.filterAll)
         filterGroup.setOnCheckedStateChangeListener { _, _ -> showMovies() }

@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ListView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/movieList"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/movieScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:drawSelectorOnTop="true"
-    android:clipToPadding="true"
-    android:divider="@null"
-    android:paddingHorizontal="@dimen/diary_screen_padding"
-    android:paddingTop="@dimen/diary_screen_padding"
-    android:paddingBottom="@dimen/diary_screen_padding"
-    android:scrollbarStyle="outsideOverlay" />
+    android:orientation="vertical">
+
+    <ListView
+        android:id="@+id/movieList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:drawSelectorOnTop="true"
+        android:clipToPadding="true"
+        android:divider="@null"
+        android:paddingHorizontal="@dimen/diary_screen_padding"
+        android:paddingTop="@dimen/diary_screen_padding"
+        android:paddingBottom="@dimen/diary_screen_padding"
+        android:scrollbarStyle="outsideOverlay" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/diary_outline" />
+
+    <include layout="@layout/view_movie_navigation" />
+</LinearLayout>

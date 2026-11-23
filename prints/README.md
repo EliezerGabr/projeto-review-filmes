@@ -4,9 +4,21 @@ Capturas reais do app em um emulador Android 16 (API 36). Os filmes mostrados s�
 
 ## Tela principal
 
-Lista com filmes planejados e assistidos, filtros por status e botão para adicionar um filme. Toque no cartão ou nos três pontos para abrir as opções.
+Lista com filmes planejados e assistidos, filtros por status e botão para adicionar um filme. A barra inferior da versão 1.1 mantém Diário, Favoritos e Odiados acessíveis durante a rolagem. Toque no cartão ou nos três pontos para abrir as opções.
 
 ![Tela principal](01-principal.png)
+
+## Filmes favoritos
+
+Filmes assistidos com quatro estrelas ou mais. A aba selecionada fica destacada na barra inferior.
+
+![Filmes favoritos](04-favoritos.png)
+
+## Filmes odiados
+
+Filmes assistidos com até duas estrelas. Filmes planejados não aparecem nesta lista.
+
+![Filmes odiados](05-odiados.png)
 
 ## Cadastro de filme
 

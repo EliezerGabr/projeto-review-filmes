@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.cinearquivo"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // Mantém o bytecode Java e Kotlin no mesmo nível, mesmo usando JDK 21 no Android Studio.

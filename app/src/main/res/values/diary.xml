@@ -42,8 +42,9 @@
     <string name="diary_heading">Meu diário de filmes</string>
     <string name="diary_subtitle">O que você já viu e o que ainda quer ver.</string>
     <string name="diary_add">Adicionar filme</string>
-    <string name="diary_favorites">★ Favoritos</string>
-    <string name="diary_hated">✕ Odiados</string>
+    <string name="diary_home">Diário</string>
+    <string name="diary_favorites">Favoritos</string>
+    <string name="diary_hated">Odiados</string>
     <string name="diary_all">Todos</string>
     <string name="diary_watched">Assistido</string>
     <string name="diary_watched_filter">Assistidos</string>

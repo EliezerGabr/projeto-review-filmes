@@ -1,73 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/movieScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/paper"
-    android:padding="22dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CINE ARQUIVO  /  FAVORITOS"
-        android:textColor="@color/accent"
-        android:textStyle="bold"
-        android:letterSpacing="0.09"
-        android:textSize="12sp" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Filmes Favoritos."
-        android:textColor="@color/ink"
-        android:textSize="31sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/favCountText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:text="Seus filmes com nota 8 ou maior."
-        android:textColor="@color/muted"
-        android:textSize="14sp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="10dp"
-        android:text="MELHORES AVALIADOS (★ 8–10)"
-        android:textColor="@color/ink"
-        android:textStyle="bold"
-        android:textSize="12sp"
-        android:letterSpacing="0.08" />
-
-    <TextView
-        android:id="@+id/favEmptyText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="18dp"
-        android:background="#EAE5DC"
-        android:text="Nenhum filme favorito ainda.\nDê nota 8 ou mais para um filme aparecer aqui."
-        android:textColor="@color/muted"
-        android:textSize="14sp" />
-
-    <ListView
-        android:id="@+id/favMovieList"
+    android:orientation="vertical">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="#DDD6CB"
-        android:dividerHeight="1dp"
-        android:visibility="gone" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/backFromFavButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:orientation="vertical"
+        android:background="@color/paper"
+        android:padding="22dp"
+        android:layout_weight="1">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CINE ARQUIVO  /  FAVORITOS"
+            android:textColor="@color/accent"
+            android:textStyle="bold"
+            android:letterSpacing="0.09"
+            android:textSize="12sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Filmes Favoritos."
+            android:textColor="@color/ink"
+            android:textSize="31sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/favCountText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="@string/favorites_description"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/favorites_section_title"
+            android:textColor="@color/ink"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:letterSpacing="0.08" />
+        <TextView
+            android:id="@+id/favEmptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="18dp"
+            android:background="#EAE5DC"
+            android:text="@string/favorites_empty_message"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+        <ListView
+            android:id="@+id/favMovieList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="#DDD6CB"
+            android:dividerHeight="1dp"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backFromFavButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="←  Voltar ao diário" />
+    </LinearLayout>
+    <View
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="12dp"
-        android:text="←  Voltar ao diário" />
+        android:layout_height="1dp"
+        android:background="@color/diary_outline" />
+    <include
+        layout="@layout/view_movie_navigation" />
 </LinearLayout>

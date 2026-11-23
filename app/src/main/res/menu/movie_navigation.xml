@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigationDiary"
+        android:icon="@drawable/ic_diary_movie"
+        android:title="@string/diary_home" />
+    <item
+        android:id="@+id/navigationFavorites"
+        android:icon="@drawable/ic_diary_favorite"
+        android:title="@string/diary_favorites" />
+    <item
+        android:id="@+id/navigationHated"
+        android:icon="@drawable/ic_diary_dislike"
+        android:title="@string/diary_hated" />
+</menu>

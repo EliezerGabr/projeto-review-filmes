@@ -16,8 +16,10 @@ class FavoriteMoviesActivity : AppCompatActivity() {
     private lateinit var favCountText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_CineArquivo_Diary)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_favorite_movies)
+        setupMovieNavigation(this, R.id.navigationFavorites)
 
         favMovieList = findViewById(R.id.favMovieList)
         favEmptyText = findViewById(R.id.favEmptyText)
@@ -39,7 +41,7 @@ class FavoriteMoviesActivity : AppCompatActivity() {
             favEmptyText.visibility = if (favorites.isEmpty()) View.VISIBLE else View.GONE
             favMovieList.visibility = if (favorites.isEmpty()) View.GONE else View.VISIBLE
             favCountText.text = when (favorites.size) {
-                0 -> "Nenhum filme com nota 8 ou maior."
+                0 -> getString(R.string.favorites_empty_count)
                 1 -> "1 filme favorito no seu diário"
                 else -> "${favorites.size} filmes favoritos no seu diário"
             }
@@ -49,7 +51,9 @@ class FavoriteMoviesActivity : AppCompatActivity() {
                 favorites.map { movie ->
                     buildString {
                         append(movie.title)
-                        append("\n★ ${movie.rating}/10  ·  ${movie.watchedOn}")
+                        append("\n★ ")
+                        append(getString(R.string.diary_rating_value, movie.rating / 2f))
+                        append("  ·  ${movie.watchedOn}")
                         if (movie.platform.isNotBlank()) append("  ·  ${movie.platform}")
                         if (movie.note.isNotBlank()) append("\n“${movie.note}”")
                     }

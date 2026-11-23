@@ -16,8 +16,10 @@ class HatedMoviesActivity : AppCompatActivity() {
     private lateinit var hatedCountText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_CineArquivo_Diary)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_hated_movies)
+        setupMovieNavigation(this, R.id.navigationHated)
 
         hatedMovieList = findViewById(R.id.hatedMovieList)
         hatedEmptyText = findViewById(R.id.hatedEmptyText)
@@ -39,7 +41,7 @@ class HatedMoviesActivity : AppCompatActivity() {
             hatedEmptyText.visibility = if (hated.isEmpty()) View.VISIBLE else View.GONE
             hatedMovieList.visibility = if (hated.isEmpty()) View.GONE else View.VISIBLE
             hatedCountText.text = when (hated.size) {
-                0 -> "Nenhum filme com nota 4 ou menor."
+                0 -> getString(R.string.hated_empty_count)
                 1 -> "1 filme odiado no seu diário"
                 else -> "${hated.size} filmes odiados no seu diário"
             }
@@ -49,7 +51,9 @@ class HatedMoviesActivity : AppCompatActivity() {
                 hated.map { movie ->
                     buildString {
                         append(movie.title)
-                        append("\n★ ${movie.rating}/10  ·  ${movie.watchedOn}")
+                        append("\n★ ")
+                        append(getString(R.string.diary_rating_value, movie.rating / 2f))
+                        append("  ·  ${movie.watchedOn}")
                         if (movie.platform.isNotBlank()) append("  ·  ${movie.platform}")
                         if (movie.note.isNotBlank()) append("\n“${movie.note}”")
                     }
