@@ -4,7 +4,31 @@
     <TextView android:id="@+id/greetingText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Filmes que ficam." android:textColor="@color/ink" android:textSize="31sp" android:textStyle="bold" />
     <TextView android:id="@+id/countText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Sua história na tela grande começa aqui." android:textColor="@color/muted" android:textSize="14sp" />
     <com.google.android.material.button.MaterialButton android:id="@+id/addMovieButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="22dp" android:text="＋  Adicionar filme assistido" android:textSize="15sp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:layout_marginBottom="10dp" android:text="ASSISTIDOS RECENTEMENTE" android:textColor="@color/ink" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/favoritesButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="★ Favoritos" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/hatedButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="✕ Odiados" />
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:layout_marginBottom="10dp" android:text="ASSISTIDOS RECENTEMENTE" android:textColor="@color/ink" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" />
     <TextView android:id="@+id/emptyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:background="#EAE5DC" android:text="Ainda não tem nenhum filme por aqui.\nAdicione o primeiro que você assistiu." android:textColor="@color/muted" android:textSize="14sp" />
     <ListView android:id="@+id/movieList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="#DDD6CB" android:dividerHeight="1dp" android:visibility="gone" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="12dp" android:text="Caderno pessoal de sessões" android:textColor="@color/muted" android:textSize="12sp" />

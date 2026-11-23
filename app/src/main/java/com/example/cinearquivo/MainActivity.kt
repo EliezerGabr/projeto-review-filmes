@@ -32,6 +32,13 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.addMovieButton).setOnClickListener {
             startActivity(Intent(this, AddMovieActivity::class.java))
         }
+        findViewById<MaterialButton>(R.id.favoritesButton).setOnClickListener {
+            startActivity(Intent(this, FavoriteMoviesActivity::class.java))
+        }
+
+        findViewById<MaterialButton>(R.id.hatedButton).setOnClickListener {
+            startActivity(Intent(this, HatedMoviesActivity::class.java))
+        }
     }
 
     override fun onResume() {
