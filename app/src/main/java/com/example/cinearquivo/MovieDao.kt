@@ -17,6 +17,9 @@ interface MovieDao {
     @Query("SELECT * FROM filmes ORDER BY id DESC")
     suspend fun getAll(): List<Movie>
 
+    @Query("SELECT * FROM filmes WHERE id = :movieId")
+    suspend fun getById(movieId: Int): Movie?
+
     // EDITAR
     @Update
     suspend fun update(movie: Movie)

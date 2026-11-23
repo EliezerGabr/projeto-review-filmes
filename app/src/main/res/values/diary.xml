@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="diary_screen_padding">20dp</dimen>
+    <color name="diary_surface">#FFFEFC</color>
+    <color name="diary_secondary">#625E58</color>
+    <color name="diary_outline">#E1DBD2</color>
+    <color name="diary_tint">#F6E5E0</color>
+    <color name="diary_star">#A66B0A</color>
+
+    <style name="Theme.CineArquivo.Diary.Base" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorSecondaryContainer">@color/diary_tint</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorSurface">@color/diary_surface</item>
+        <item name="colorSurfaceContainer">@color/diary_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/diary_surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/diary_secondary</item>
+        <item name="colorOutline">@color/diary_secondary</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="textInputStyle">@style/Widget.CineArquivo.DiaryInput</item>
+    </style>
+
+    <style name="Theme.CineArquivo.Diary" parent="Theme.CineArquivo.Diary.Base" />
+
+    <style name="Widget.CineArquivo.DiaryInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <string name="diary_brand">CINE ARQUIVO</string>
+    <string name="diary_greeting">Olá, %1$s</string>
+    <string name="diary_heading">Meu diário de filmes</string>
+    <string name="diary_subtitle">O que você já viu e o que ainda quer ver.</string>
+    <string name="diary_add">Adicionar filme</string>
+    <string name="diary_all">Todos</string>
+    <string name="diary_watched">Assistido</string>
+    <string name="diary_watched_filter">Assistidos</string>
+    <string name="diary_planned">Planejo assistir</string>
+    <string name="diary_list_title">Minha lista</string>
+    <string name="diary_empty_title">Sua lista começa aqui</string>
+    <string name="diary_empty_message">Adicione um filme que marcou você ou um que está na sua lista de desejos.</string>
+    <string name="diary_empty_watched_title">Nenhum filme assistido ainda</string>
+    <string name="diary_empty_watched_message">Ao assistir a um filme, edite o registro e conte o que achou.</string>
+    <string name="diary_empty_planned_title">O próximo filme pode estar aqui</string>
+    <string name="diary_empty_planned_message">Adicione um filme com o status “Planejo assistir” para lembrar depois.</string>
+    <string name="diary_no_genre">Sem gênero</string>
+    <string name="diary_rating_value">%1$.1f de 5 estrelas</string>
+    <string name="diary_rating_hint">Toque nas estrelas para dar sua nota.</string>
+    <string name="diary_rating_required">Escolha uma nota para o filme assistido.</string>
+    <string name="diary_new_title">Novo filme</string>
+    <string name="diary_new_subtitle">Guarde uma sessão ou planeje a próxima.</string>
+    <string name="diary_edit_title">Editar filme</string>
+    <string name="diary_edit_subtitle">Atualize os detalhes e sua avaliação.</string>
+    <string name="diary_back">Voltar</string>
+    <string name="diary_movie_title">Nome do filme</string>
+    <string name="diary_genre">Gênero</string>
+    <string name="diary_status_title">Você já assistiu?</string>
+    <string name="diary_rating_title">Sua avaliação (obrigatória)</string>
+    <string name="diary_date">Data em que assistiu</string>
+    <string name="diary_platform">Onde assistiu (opcional)</string>
+    <string name="diary_review">O que achou do filme? (opcional)</string>
+    <string name="diary_review_hint">Escreva suas impressões…</string>
+    <string name="diary_save">Salvar filme</string>
+    <string name="diary_save_changes">Salvar alterações</string>
+    <string name="diary_cancel">Cancelar</string>
+    <string name="diary_required_hint">Nome e gênero são obrigatórios.</string>
+    <string name="diary_title_required">Informe o nome do filme.</string>
+    <string name="diary_genre_required">Selecione um gênero.</string>
+    <string name="diary_date_required">Escolha a data em que assistiu.</string>
+    <string name="diary_saved">Filme adicionado à sua lista.</string>
+    <string name="diary_updated">Filme atualizado.</string>
+    <string name="diary_save_error">Não foi possível salvar. Tente novamente.</string>
+    <string name="diary_load_error">Não foi possível carregar seus filmes. Tente abrir a tela novamente.</string>
+    <string name="diary_movie_not_found">Este filme não está mais na lista.</string>
+    <string name="diary_delete">Excluir filme</string>
+    <string name="diary_delete_message">Remover “%1$s” da sua lista? Essa ação não pode ser desfeita.</string>
+    <string name="diary_deleted">Filme removido.</string>
+    <string name="diary_edit_comment">Editar comentário</string>
+    <string name="diary_delete_comment">Excluir comentário</string>
+    <string name="diary_delete_comment_message">Excluir seu comentário sobre “%1$s”?</string>
+    <string name="diary_comment_saved">Comentário salvo.</string>
+    <string name="diary_comment_deleted">Comentário excluído.</string>
+    <string name="diary_action_error">Não foi possível concluir a alteração. Tente novamente.</string>
+    <plurals name="diary_movie_count">
+        <item quantity="one">%d filme</item>
+        <item quantity="other">%d filmes</item>
+    </plurals>
+    <string-array name="diary_genres">
+        <item>Ação</item>
+        <item>Animação</item>
+        <item>Aventura</item>
+        <item>Comédia</item>
+        <item>Documentário</item>
+        <item>Drama</item>
+        <item>Fantasia</item>
+        <item>Ficção científica</item>
+        <item>Romance</item>
+        <item>Suspense</item>
+        <item>Terror</item>
+        <item>Outro</item>
+    </string-array>
+</resources>

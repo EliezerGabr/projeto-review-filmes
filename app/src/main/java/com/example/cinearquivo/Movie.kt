@@ -1,5 +1,6 @@
 package com.example.cinearquivo
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -10,5 +11,7 @@ data class Movie(
     val watchedOn: String,
     val platform: String,
     val rating: Int,
-    val note: String
+    val note: String,
+    @ColumnInfo(defaultValue = "''") val genre: String = "",
+    @ColumnInfo(defaultValue = "1") val watched: Boolean = true
 )
