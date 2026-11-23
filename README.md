@@ -14,6 +14,8 @@ O CineArquivo ajuda a manter uma lembrança dos filmes vistos e uma lista para a
 
 Na tela principal, use os filtros **Todos**, **Assistidos** e **Planejo assistir**. Toque em um filme para editar seus dados, alterar ou excluir o comentário e remover o registro com confirmação.
 
+Os botões **Favoritos** e **Odiados** abrem as listas de filmes assistidos com notas a partir de quatro estrelas (8/10) e até duas estrelas (4/10), respectivamente. Filmes planejados não entram nessas listas.
+
 O cadastro exige nome e gênero. Filmes assistidos precisam de uma nota de meia a cinco estrelas; a data é preenchida com o dia atual e pode ser alterada no calendário. Local e comentário são opcionais. Filmes planejados ficam sem nota, data ou local. Ao assistir a um deles, use **Editar filme**, selecione **Assistido** e dê sua nota.
 
 Os registros continuam disponíveis depois de fechar o app. O banco utiliza a versão 2, com migração que preserva os filmes da versão anterior. A nota permanece de 0 a 10 no banco e é dividida por dois para aparecer em cinco estrelas na interface.
@@ -37,7 +39,7 @@ Os dados são armazenados localmente no dispositivo. Desinstalar o aplicativo ap
 
 ## Telas
 
-As telas desta versão são login, diário principal e cadastro/edição de filme. As capturas reais das telas do diário estão em [prints/README.md](prints/README.md).
+As telas desta versão são login, diário principal, cadastro/edição de filme, favoritos e odiados. As capturas das telas do diário estão em [prints/README.md](prints/README.md).
 
 ## Código do diário
 

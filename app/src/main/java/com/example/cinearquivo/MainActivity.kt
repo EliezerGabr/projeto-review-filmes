@@ -65,6 +65,12 @@ class MainActivity : AppCompatActivity() {
         header.findViewById<MaterialButton>(R.id.addMovieButton).setOnClickListener {
             startActivity(Intent(this, AddMovieActivity::class.java))
         }
+        header.findViewById<MaterialButton>(R.id.favoritesButton).setOnClickListener {
+            startActivity(Intent(this, FavoriteMoviesActivity::class.java))
+        }
+        header.findViewById<MaterialButton>(R.id.hatedButton).setOnClickListener {
+            startActivity(Intent(this, HatedMoviesActivity::class.java))
+        }
         filterGroup.check(savedInstanceState?.getInt("selected_filter") ?: R.id.filterAll)
         filterGroup.setOnCheckedStateChangeListener { _, _ -> showMovies() }
         movieList.setOnItemClickListener { _, _, position, _ ->

@@ -5,6 +5,8 @@
         android:theme="@style/Theme.CineArquivo"
         android:supportsRtl="true">
         <activity android:name=".AddMovieActivity" android:exported="false" />
+        <activity android:name=".FavoriteMoviesActivity" />
+        <activity android:name=".HatedMoviesActivity" />
         <activity android:name=".MainActivity" android:exported="false" />
         <activity android:name=".LoginActivity" android:exported="true">
             <intent-filter>
