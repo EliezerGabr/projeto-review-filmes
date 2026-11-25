@@ -35,6 +35,9 @@ interface MovieDao {
     @Update
     suspend fun update(movie: Movie)
 
+    @Query("UPDATE filmes SET note = :comment WHERE id = :movieId AND userId = :userId")
+    suspend fun updateComment(movieId: Int, userId: Int, comment: String): Int
+
     // EXCLUIR SOMENTE O COMENTÁRIO
     @Query("UPDATE filmes SET note = '' WHERE id = :movieId")
     suspend fun excluirComentario(movieId: Int)

@@ -14,7 +14,6 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -31,6 +30,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         if (!setupMovieNavigation(this, R.id.navigationDiary)) return
+
+        supportFragmentManager.setFragmentResultListener(EditCommentDialogFragment.REQUEST_KEY, this) { _, result ->
+            saveComment(
+                result.getInt(EditCommentDialogFragment.MOVIE_ID),
+                result.getString(EditCommentDialogFragment.COMMENT).orEmpty()
+            )
+        }
 
         val movieList = findViewById<ListView>(R.id.movieList)
 
@@ -142,22 +148,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showEditCommentDialog(movie: Movie) {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_edit_comment, null)
-        dialogView.findViewById<TextView>(R.id.dialogMovieTitle).text = movie.title
-        dialogView.findViewById<TextView>(R.id.dialogMovieInfo).text =
-            if (movie.watched) getString(R.string.diary_rating_value, movie.rating / 2f)
-            else getString(R.string.diary_planned)
-        val commentInput = dialogView.findViewById<TextInputEditText>(R.id.dialogCommentInput)
-        commentInput.setText(movie.note)
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.diary_edit_comment)
-            .setView(dialogView)
-            .setPositiveButton(R.string.diary_save_changes) { _, _ ->
-                val comment = commentInput.text?.toString()?.trim().orEmpty()
-                changeMovie(R.string.diary_comment_saved) { it.update(movie.copy(note = comment)) }
+        EditCommentDialogFragment.newInstance(movie)
+            .show(supportFragmentManager, EditCommentDialogFragment.TAG)
+    }
+
+    private fun saveComment(movieId: Int, comment: String) {
+        val userId = AuthSession(this).userId
+        if (userId == 0) return
+        lifecycleScope.launch {
+            try {
+                val updated = AppDatabase.get(applicationContext).movieDao()
+                    .updateComment(movieId, userId, comment)
+                val message = if (updated > 0) R.string.diary_comment_saved else R.string.diary_movie_not_found
+                Toast.makeText(this@MainActivity, message, Toast.LENGTH_SHORT).show()
+                loadMovies()
+            } catch (_: SQLiteException) {
+                Toast.makeText(this@MainActivity, R.string.diary_action_error, Toast.LENGTH_LONG).show()
             }
-            .setNegativeButton(R.string.diary_cancel, null)
-            .show()
+        }
     }
 
     private fun showDeleteCommentDialog(movie: Movie) {

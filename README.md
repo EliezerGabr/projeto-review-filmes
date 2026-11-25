@@ -23,7 +23,7 @@ Os registros continuam disponíveis depois de fechar o app. O banco utiliza a ve
 ## Tecnologias
 
 - Kotlin e Android Studio
-- Activities e layouts XML
+- Activities, DialogFragment e layouts XML
 - Room (SQLite) para salvar os filmes no aparelho
 - Material Components para os campos e botões
 
@@ -38,7 +38,7 @@ Os registros continuam disponíveis depois de fechar o app. O banco utiliza a ve
 
 Os dados são armazenados localmente no dispositivo. Desinstalar o aplicativo apaga o banco local.
 
-Para testar no celular, instale o APK da versão **1.2** sobre a versão anterior. O aplicativo continua usando o mesmo banco local. Na pasta `app/build/outputs/apk/debug/`, o arquivo padrão gerado pelo Gradle é `app-debug.apk`.
+Para testar no celular, instale o APK da versão **1.3** sobre a versão anterior. O aplicativo continua usando o mesmo banco local. Na pasta `app/build/outputs/apk/debug/`, o arquivo padrão gerado pelo Gradle é `app-debug.apk`.
 
 ## Cadastro e login
 
@@ -59,7 +59,14 @@ As telas desta versão são login, cadastro de usuário, diário principal, cada
 ## Código do diário
 
 - `MainActivity`: carrega os filmes em `onResume`, aplica os filtros e apresenta as opções de cada registro.
+- `EditCommentDialogFragment`: apresenta o diálogo de edição de comentário e devolve o texto para a tela principal.
 - `AddMovieActivity`: preenche e valida o formulário. Sem um ID, adiciona um filme; com um ID, edita o registro existente.
 - `MovieAdapter`: preenche os cartões da lista a partir dos objetos `Movie`.
 - `MovieNavigation`: configura a barra inferior comum e a navegação entre Diário, Favoritos e Odiados.
 - `MovieDao` e `AppDatabase`: fazem o CRUD no Room e a migração do banco.
+
+## Uso de Fragment
+
+Ao escolher **Editar comentário**, a `MainActivity` abre o `EditCommentDialogFragment` usando o `supportFragmentManager`. O fragment recebe os dados do filme em um `Bundle`, cria o diálogo em `onCreateDialog` e envia o resultado com `setFragmentResult`. A Activity recebe o identificador do filme e o comentário, salva no Room apenas se o filme pertencer ao usuário atual e atualiza a lista. Cancelar fecha o diálogo sem salvar.
+
+O texto em edição é guardado em `onSaveInstanceState`, para continuar disponível quando o Android recria a tela, como ao girar o aparelho. As seis Activities continuam responsáveis pelas telas do aplicativo.
