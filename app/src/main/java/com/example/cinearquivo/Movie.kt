@@ -13,5 +13,6 @@ data class Movie(
     val rating: Int,
     val note: String,
     @ColumnInfo(defaultValue = "''") val genre: String = "",
-    @ColumnInfo(defaultValue = "1") val watched: Boolean = true
+    @ColumnInfo(defaultValue = "1") val watched: Boolean = true,
+    @ColumnInfo(defaultValue = "0") val userId: Int = 0
 )

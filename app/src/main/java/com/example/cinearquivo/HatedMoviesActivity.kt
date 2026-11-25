@@ -19,7 +19,7 @@ class HatedMoviesActivity : AppCompatActivity() {
         setTheme(R.style.Theme_CineArquivo_Diary)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_hated_movies)
-        setupMovieNavigation(this, R.id.navigationHated)
+        if (!setupMovieNavigation(this, R.id.navigationHated)) return
 
         hatedMovieList = findViewById(R.id.hatedMovieList)
         hatedEmptyText = findViewById(R.id.hatedEmptyText)
@@ -36,8 +36,10 @@ class HatedMoviesActivity : AppCompatActivity() {
     }
 
     private fun loadHated() {
+        val userId = AuthSession(this).userId
+        if (userId == 0) return
         lifecycleScope.launch {
-            val hated = AppDatabase.get(applicationContext).movieDao().getHated()
+            val hated = AppDatabase.get(applicationContext).movieDao().getHated(userId)
             hatedEmptyText.visibility = if (hated.isEmpty()) View.VISIBLE else View.GONE
             hatedMovieList.visibility = if (hated.isEmpty()) View.GONE else View.VISIBLE
             hatedCountText.text = when (hated.size) {

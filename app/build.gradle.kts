@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.cinearquivo"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     // Mantém o bytecode Java e Kotlin no mesmo nível, mesmo usando JDK 21 no Android Studio.
@@ -34,6 +34,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
+    implementation("org.bouncycastle:bcprov-jdk18on:1.86")
     kapt("androidx.room:room-compiler:2.6.1")
 }
 

@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         setTheme(R.style.Theme_CineArquivo_Diary)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        setupMovieNavigation(this, R.id.navigationDiary)
+        if (!setupMovieNavigation(this, R.id.navigationDiary)) return
 
         val movieList = findViewById<ListView>(R.id.movieList)
 
@@ -47,8 +47,8 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.setAccessibilityHeading(header.findViewById(R.id.diaryHeading), true)
         ViewCompat.setAccessibilityHeading(header.findViewById(R.id.listHeading), true)
 
-        val name = intent.getStringExtra("email")?.substringBefore('@')
-        if (!name.isNullOrBlank()) {
+        val name = AuthSession(this).name.substringBefore(' ')
+        if (name.isNotBlank()) {
             header.findViewById<TextView>(R.id.greetingText).apply {
                 text = getString(R.string.diary_greeting, name)
                 isVisible = true
@@ -56,6 +56,9 @@ class MainActivity : AppCompatActivity() {
         }
         header.findViewById<MaterialButton>(R.id.addMovieButton).setOnClickListener {
             startActivity(Intent(this, AddMovieActivity::class.java))
+        }
+        header.findViewById<MaterialButton>(R.id.logoutButton).setOnClickListener {
+            AuthSession(this).signOut(this)
         }
         filterGroup.check(savedInstanceState?.getInt("selected_filter") ?: R.id.filterAll)
         filterGroup.setOnCheckedStateChangeListener { _, _ -> showMovies() }
@@ -71,14 +74,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("selected_filter", filterGroup.checkedChipId)
+        if (::filterGroup.isInitialized) outState.putInt("selected_filter", filterGroup.checkedChipId)
         super.onSaveInstanceState(outState)
     }
 
     private fun loadMovies() {
+        val userId = AuthSession(this).userId
+        if (userId == 0) return
         lifecycleScope.launch {
             try {
-                movies = AppDatabase.get(applicationContext).movieDao().getAll()
+                movies = AppDatabase.get(applicationContext).movieDao().getAll(userId)
                 showMovies()
             } catch (_: SQLiteException) {
                 Toast.makeText(this@MainActivity, R.string.diary_load_error, Toast.LENGTH_LONG).show()

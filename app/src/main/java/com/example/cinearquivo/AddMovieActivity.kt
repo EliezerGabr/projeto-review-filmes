@@ -36,6 +36,7 @@ class AddMovieActivity : AppCompatActivity() {
     private lateinit var statusGroup: RadioGroup
     private lateinit var saveButton: MaterialButton
     private var editingMovie: Movie? = null
+    private var userId: Int = 0
     private val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale("pt", "BR"))
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +44,8 @@ class AddMovieActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_add_movie)
+        userId = AuthSession(this).requireUser(this)
+        if (userId == 0) return
 
         val form = findViewById<ScrollView>(R.id.movieForm)
         ViewCompat.setOnApplyWindowInsetsListener(form) { view, insets ->
@@ -113,7 +116,7 @@ class AddMovieActivity : AppCompatActivity() {
         saveButton.isEnabled = false
         lifecycleScope.launch {
             try {
-                val movie = AppDatabase.get(applicationContext).movieDao().getById(movieId)
+                val movie = AppDatabase.get(applicationContext).movieDao().getById(movieId, userId)
                 if (movie == null) {
                     Toast.makeText(this@AddMovieActivity, R.string.diary_movie_not_found, Toast.LENGTH_SHORT).show()
                     finish()
@@ -161,6 +164,7 @@ class AddMovieActivity : AppCompatActivity() {
         }
         val movie = Movie(
             id = editingMovie?.id ?: 0,
+            userId = userId,
             title = title,
             genre = genre,
             watched = watched,

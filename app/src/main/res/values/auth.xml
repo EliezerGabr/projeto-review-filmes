@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_login_title">Seu cinema,\nno seu ritmo.</string>
+    <string name="auth_login_subtitle">Entre para continuar seu diário de filmes.</string>
+    <string name="auth_register_title">Crie sua conta</string>
+    <string name="auth_register_subtitle">Comece a guardar suas sessões e os próximos filmes.</string>
+    <string name="auth_name">Nome</string>
+    <string name="auth_email">E-mail</string>
+    <string name="auth_password">Senha</string>
+    <string name="auth_confirmation">Confirmar senha</string>
+    <string name="auth_password_hint">Use pelo menos 8 caracteres.</string>
+    <string name="auth_local_hint">Sua conta e seus filmes ficam salvos neste aparelho.</string>
+    <string name="auth_sign_in">Entrar</string>
+    <string name="auth_signing_in">Entrando…</string>
+    <string name="auth_create_account">Criar conta</string>
+    <string name="auth_create_account_link">Criar uma conta</string>
+    <string name="auth_creating_account">Criando conta…</string>
+    <string name="auth_name_error">Informe seu nome com pelo menos 2 caracteres.</string>
+    <string name="auth_email_error">Digite um e-mail válido.</string>
+    <string name="auth_password_required">Digite sua senha.</string>
+    <string name="auth_password_error">Use uma senha com pelo menos 8 caracteres.</string>
+    <string name="auth_confirmation_error">As senhas precisam ser iguais.</string>
+    <string name="auth_wrong_credentials">E-mail ou senha incorretos.</string>
+    <string name="auth_email_exists">Este e-mail já possui uma conta neste aparelho.</string>
+    <string name="auth_database_error">Não foi possível concluir. Tente novamente.</string>
+    <string name="auth_account_created">Conta criada. Bem-vindo(a)!</string>
+    <string name="auth_sign_out">Sair</string>
+</resources>

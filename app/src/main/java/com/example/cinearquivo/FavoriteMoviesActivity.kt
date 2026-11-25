@@ -19,7 +19,7 @@ class FavoriteMoviesActivity : AppCompatActivity() {
         setTheme(R.style.Theme_CineArquivo_Diary)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_favorite_movies)
-        setupMovieNavigation(this, R.id.navigationFavorites)
+        if (!setupMovieNavigation(this, R.id.navigationFavorites)) return
 
         favMovieList = findViewById(R.id.favMovieList)
         favEmptyText = findViewById(R.id.favEmptyText)
@@ -36,8 +36,10 @@ class FavoriteMoviesActivity : AppCompatActivity() {
     }
 
     private fun loadFavorites() {
+        val userId = AuthSession(this).userId
+        if (userId == 0) return
         lifecycleScope.launch {
-            val favorites = AppDatabase.get(applicationContext).movieDao().getFavorites()
+            val favorites = AppDatabase.get(applicationContext).movieDao().getFavorites(userId)
             favEmptyText.visibility = if (favorites.isEmpty()) View.VISIBLE else View.GONE
             favMovieList.visibility = if (favorites.isEmpty()) View.GONE else View.VISIBLE
             favCountText.text = when (favorites.size) {

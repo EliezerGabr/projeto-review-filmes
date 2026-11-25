@@ -1,23 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:paddingBottom="12dp">
-
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:drawableStartCompat="@drawable/ic_diary_movie"
-        android:drawablePadding="8dp"
-        android:gravity="center_vertical"
-        android:letterSpacing="0.10"
-        android:text="@string/diary_brand"
-        android:textColor="@color/accent"
-        android:textSize="12sp"
-        android:textStyle="bold" />
-
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:drawableStartCompat="@drawable/ic_diary_movie"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:letterSpacing="0.10"
+            android:text="@string/diary_brand"
+            android:textColor="@color/accent"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_weight="1" />
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button.TextButton"
+            android:id="@+id/logoutButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/auth_sign_out" />
+    </LinearLayout>
     <TextView
         android:id="@+id/greetingText"
         android:layout_width="match_parent"
@@ -26,7 +39,6 @@
         android:textColor="@color/diary_secondary"
         android:textSize="14sp"
         android:visibility="gone" />
-
     <TextView
         android:id="@+id/diaryHeading"
         android:layout_width="match_parent"
@@ -36,7 +48,6 @@
         android:textColor="@color/ink"
         android:textSize="28sp"
         android:textStyle="bold" />
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -44,7 +55,6 @@
         android:text="@string/diary_subtitle"
         android:textColor="@color/diary_secondary"
         android:textSize="15sp" />
-
     <com.google.android.material.button.MaterialButton
         android:id="@+id/addMovieButton"
         android:layout_width="match_parent"
@@ -56,14 +66,12 @@
         app:cornerRadius="14dp"
         app:icon="@drawable/ic_diary_add"
         app:iconGravity="textStart" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="26dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-
         <TextView
             android:id="@+id/listHeading"
             android:layout_width="0dp"
@@ -73,7 +81,6 @@
             android:textColor="@color/ink"
             android:textSize="18sp"
             android:textStyle="bold" />
-
         <TextView
             android:id="@+id/countText"
             android:layout_width="wrap_content"
@@ -81,7 +88,6 @@
             android:textColor="@color/diary_secondary"
             android:textSize="13sp" />
     </LinearLayout>
-
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/filterGroup"
         android:layout_width="match_parent"
@@ -93,7 +99,6 @@
         app:chipSpacingVertical="0dp"
         app:selectionRequired="true"
         app:singleSelection="true">
-
         <com.google.android.material.chip.Chip
             android:id="@+id/filterAll"
             style="@style/Widget.Material3.Chip.Filter"
@@ -102,7 +107,6 @@
             android:text="@string/diary_all"
             app:checkedIconVisible="false"
             app:ensureMinTouchTargetSize="true" />
-
         <com.google.android.material.chip.Chip
             android:id="@+id/filterWatched"
             style="@style/Widget.Material3.Chip.Filter"
@@ -111,7 +115,6 @@
             android:text="@string/diary_watched_filter"
             app:checkedIconVisible="false"
             app:ensureMinTouchTargetSize="true" />
-
         <com.google.android.material.chip.Chip
             android:id="@+id/filterPlanned"
             style="@style/Widget.Material3.Chip.Filter"
@@ -121,7 +124,6 @@
             app:checkedIconVisible="false"
             app:ensureMinTouchTargetSize="true" />
     </com.google.android.material.chip.ChipGroup>
-
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/emptyView"
         android:layout_width="match_parent"
@@ -132,20 +134,17 @@
         app:cardElevation="0dp"
         app:strokeColor="@color/diary_outline"
         app:strokeWidth="1dp">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="28dp">
-
             <ImageView
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_diary_movie" />
-
             <TextView
                 android:id="@+id/emptyTitle"
                 android:layout_width="match_parent"
@@ -156,7 +155,6 @@
                 android:textColor="@color/ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
-
             <TextView
                 android:id="@+id/emptyText"
                 android:layout_width="match_parent"

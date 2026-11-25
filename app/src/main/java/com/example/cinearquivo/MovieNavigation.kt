@@ -8,7 +8,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-fun setupMovieNavigation(activity: AppCompatActivity, currentItem: Int) {
+fun setupMovieNavigation(activity: AppCompatActivity, currentItem: Int): Boolean {
+    if (AuthSession(activity).requireUser(activity) == 0) return false
     WindowCompat.setDecorFitsSystemWindows(activity.window, false)
     val screen = activity.findViewById<View>(R.id.movieScreen)
     ViewCompat.setOnApplyWindowInsetsListener(screen) { view, insets ->
@@ -40,4 +41,5 @@ fun setupMovieNavigation(activity: AppCompatActivity, currentItem: Int) {
         // Cada Activity mantem selecionada a sua propria aba.
         false
     }
+    return true
 }
